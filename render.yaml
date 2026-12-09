@@ -1,0 +1,29 @@
+# LaserBrasil — Blueprint do Render (recomendação do Painel do Dono)
+#
+# O que este arquivo cria no Render, num clique só (New → Blueprint):
+#   1) Web Service "laserbrasil" no plano Starter (US$ 7/mês) — sempre
+#      ligado, não entra em repouso: é ele que serve o programa aos
+#      clientes, em qualquer estado.
+#   2) Banco Postgres "laserbrasil-db" no plano Basic (US$ 6/mês) —
+#      reservado para os dados do serviço do LaserBrasil.
+#   Total da hospedagem: US$ 13/mês.
+#
+# A pasta "site" deste pacote é o programa pronto (a mesma tela que os
+# clientes usam). O serviço serve essa pasta com o comando abaixo.
+# Passo a passo completo: arquivo LEIA-ME-RENDER.txt deste pacote.
+
+services:
+  - type: web
+    name: laserbrasil
+    runtime: node
+    plan: starter
+    buildCommand: "echo LaserBrasil pronto para publicar"
+    startCommand: "npx --yes serve site -p $PORT"
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+
+databases:
+  - name: laserbrasil-db
+    plan: basic
+    postgresMajorVersion: "16"
