@@ -25,5 +25,5 @@ services:
 
 databases:
   - name: laserbrasil-db
-    plan: basic
+    plan: basic-256mb
     postgresMajorVersion: "16"
